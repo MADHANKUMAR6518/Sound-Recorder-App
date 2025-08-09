@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Audio Recorder</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Audio Recorder</h1>
+        
+        <!-- Recording Controls -->
+        <div class="recorder-controls">
+            <button id="startBtn" class="btn record">
+                <i class="fas fa-microphone"></i> Start
+            </button>
+            <button id="stopBtn" class="btn stop" disabled>
+                <i class="fas fa-stop"></i> Stop
+            </button>
+        </div>
+        
+        <div id="status" class="status">Ready to record</div>
+        <div id="timer" class="timer">00:00</div>
+        
+        <!-- Audio Player -->
+        <div id="player" class="player" style="display: none;">
+            <div class="player-controls">
+                <button id="playPauseBtn" class="player-btn">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button id="skipBackBtn" class="player-btn">
+                    <i class="fas fa-backward"></i> 5s
+                </button>
+                <button id="skipForwardBtn" class="player-btn">
+                    <i class="fas fa-forward"></i> 5s
+                </button>
+                <button id="stopPlaybackBtn" class="player-btn">
+                    <i class="fas fa-stop"></i>
+                </button>
+            </div>
+            <div class="progress-container">
+                <input type="range" id="progressBar" class="progress-bar" value="0">
+                <span id="currentTime">00:00</span> / <span id="duration">00:00</span>
+            </div>
+            <div class="volume-control">
+                <i class="fas fa-volume-up"></i>
+                <input type="range" id="volumeControl" class="volume-slider" min="0" max="1" step="0.1" value="1">
+            </div>
+        </div>
+        
+        <!-- Save Dialog -->
+        <div id="saveDialog" class="save-dialog">
+            <h3>Save Recording</h3>
+            <input type="text" id="recordingName" placeholder="Enter recording name" required>
+            <div class="dialog-buttons">
+                <button id="saveBtn" class="btn save">
+                    <i class="fas fa-save"></i> Save
+                </button>
+                <button id="cancelSaveBtn" class="btn cancel">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+            </div>
+        </div>
+        
+        <!-- Saved Recordings -->
+        <div class="saved-recordings">
+            <h2><i class="fas fa-history"></i> Saved Recordings</h2>
+            <ul id="recordingsList"></ul>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
